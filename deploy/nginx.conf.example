@@ -1,0 +1,62 @@
+# =============================================================================
+# Homeopathic Clinic Management System — Nginx + PHP-FPM Configuration Example
+# Place inside /etc/nginx/sites-available/clinic.yourdomain.com
+# =============================================================================
+
+server {
+    listen 80;
+    server_name clinic.yourdomain.com;
+
+    # Point to the uploaded contents of the `dist/` build folder
+    root /var/www/homeo-clinic-cms;
+    index index.html;
+
+    client_max_body_size 15M;
+
+    # Security Headers
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+
+    # Block direct web access to database credentials and SQL schema
+    location ~* ^/api/(config(\.example)?\.php|schema\.sql)$ {
+        deny all;
+        return 403;
+    }
+
+    # Route all /api/* requests through api/index.php via PHP-FPM
+    location ^~ /api/ {
+        try_files $uri /api/index.php?$query_string;
+
+        location ~ \.php$ {
+            include snippets/fastcgi-php.conf;
+            # Adjust PHP-FPM socket version to match your server (e.g. php8.1, php8.2, php8.3)
+            fastcgi_pass unix:/run/php/php8.2-fpm.sock;
+            fastcgi_param HTTP_AUTHORIZATION $http_authorization;
+        }
+    }
+
+    # Gzip Compression
+    gzip on;
+    gzip_types text/plain text/css application/json application/javascript image/svg+xml application/manifest+json;
+    gzip_min_length 1024;
+
+    # Never cache HTML shell, runtime config.json, or PWA service worker files
+    location ~* ^/(index\.html|config\.json|config\.example\.json|sw\.js|registerSW\.js|manifest\.webmanifest)$ {
+        add_header Cache-Control "no-cache, no-store, must-revalidate" always;
+        add_header Pragma "no-cache" always;
+        expires 0;
+        try_files $uri =404;
+    }
+
+    # Long-term cache for Vite hashed assets
+    location /assets/ {
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        try_files $uri =404;
+    }
+
+    # SPA Routing Fallback
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}

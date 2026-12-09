@@ -1,0 +1,6 @@
+{
+  "name": "Homeopathic Clinic Management System",
+  "description": "An offline-first homeopathic clinic management system featuring comprehensive classical case taking, miasmatic analysis, remedy prescriptions, billing, dispensary inventory, expense tracking, and Google Drive cloud backup & restore.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

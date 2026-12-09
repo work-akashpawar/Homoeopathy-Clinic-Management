@@ -1,0 +1,56 @@
+# =============================================================================
+# Homeopathic Clinic Management System — Apache / cPanel Configuration
+# Upload all contents of `dist/` into your web root (e.g. public_html/)
+# =============================================================================
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Preserve Authorization Bearer header on cPanel Apache / FastCGI / LiteSpeed
+  RewriteCond %{HTTP:Authorization} ^(.*)
+  RewriteRule .* - [e=HTTP_AUTHORIZATION:%1]
+
+  # Optional: Uncomment the 2 lines below to force HTTPS on your domain
+  # RewriteCond %{HTTPS} !=on
+  # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Let /api/ handle its own PHP REST API routing via api/.htaccess
+  RewriteRule ^api(/|$) - [L]
+
+  # Never rewrite existing files, directories, or runtime config.json
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # SPA Fallback: route all app paths cleanly to index.html
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# =============================================================================
+# Cache Control (Fresh config.json + PWA Service Worker, Fast Hashed Assets)
+# =============================================================================
+<IfModule mod_headers.c>
+  # Security Headers
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+
+  # Never cache HTML shell, runtime config.json, or PWA manifest/service worker
+  <FilesMatch "^(index\.html|config\.json|config\.example\.json|sw\.js|registerSW\.js|manifest\.webmanifest)$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </FilesMatch>
+
+  # Long-term immutable cache for Vite hashed assets
+  <FilesMatch "\.(js|css|png|jpg|jpeg|svg|ico|woff|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+# =============================================================================
+# Gzip Compression
+# =============================================================================
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml application/manifest+json
+</IfModule>

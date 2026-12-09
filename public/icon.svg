@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="50%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="dropGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ecfdf5"/>
+      <stop offset="100%" stop-color="#a7f3d0"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#022c22" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Background rounded rectangle -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)"/>
+
+  <!-- Subtle inner border ring -->
+  <rect x="16" y="16" width="480" height="480" rx="98" fill="none" stroke="#34d399" stroke-width="4" stroke-opacity="0.4"/>
+
+  <!-- Central Caduceus / Healing Droplet Motif -->
+  <g filter="url(#shadow)" transform="translate(0, -10)">
+    <!-- Classical Water/Dilution Droplet (Homeopathy Similimum Vehicle) -->
+    <path d="M256,90 C256,90 148,240 148,326 C148,385.6 196.4,434 256,434 C315.6,434 364,385.6 364,326 C364,240 256,90 256,90 Z" fill="url(#dropGrad)"/>
+    
+    <!-- Medical Cross / Vital Force symbol within droplet -->
+    <path d="M256,180 L256,380" stroke="#047857" stroke-width="28" stroke-linecap="round"/>
+    <path d="M190,270 L322,270" stroke="#047857" stroke-width="28" stroke-linecap="round"/>
+
+    <!-- Gentle light reflection curve -->
+    <path d="M195,300 C190,325 198,360 220,385" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-opacity="0.75"/>
+  </g>
+
+  <!-- Similia Similibus Stars / Potency Dots -->
+  <circle cx="160" cy="140" r="10" fill="#6ee7b7" opacity="0.8"/>
+  <circle cx="352" cy="140" r="10" fill="#6ee7b7" opacity="0.8"/>
+  <circle cx="256" cy="458" r="6" fill="#a7f3d0" opacity="0.9"/>
+</svg>

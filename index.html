@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <title>Homeopathic Clinic Management System</title>
+    <meta name="description" content="An offline-first homeopathic clinic management system featuring comprehensive classical case taking, miasmatic analysis, remedy prescriptions, billing, dispensary inventory, expense tracking, and Google Drive cloud backup & restore." />
+    
+    <!-- PWA Primary Theme and Mobile Web App Settings -->
+    <meta name="theme-color" content="#059669" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="HomeoClinic" />
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    
+    <!-- Social & OpenGraph -->
+    <meta property="og:title" content="Homeopathic Clinic Management System" />
+    <meta property="og:description" content="An offline-first homeopathic clinic management system featuring comprehensive classical case taking, miasmatic analysis, remedy prescriptions, billing, dispensary inventory, expense tracking, and Google Drive cloud backup & restore." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      window.__deferredPWAInstallPrompt = null;
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        window.__deferredPWAInstallPrompt = e;
+      });
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
